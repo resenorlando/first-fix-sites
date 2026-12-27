@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Page not found</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #100f0c; color: #f4e3bd;
+         font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { padding: 32px; max-width: 34em; }
+  h1 { font: 600 44px/1.05 Georgia, "Times New Roman", serif; margin: 0 0 12px; }
+  a { color: #f4a62a; }
+</style>
+<main>
+  <h1>That page isn't here.</h1>
+  <p>The address may have been mistyped, or the page has moved.</p>
+  <p><a href="./" id="home">See the sample sites</a></p>
+</main>
+<script>
+  // Works from any depth: point the link at the first folder of the address (the site's own root).
+  var first = location.pathname.split("/").filter(Boolean)[0];
+  document.getElementById("home").href = location.hostname.endsWith("github.io") && first ? "/" + first + "/" : "/";
+</script>
+</html>
